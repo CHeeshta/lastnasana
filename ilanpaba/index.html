@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>John Daryl &amp; Jersey – Wedding Invitation</title>
+<meta name="claude:search" content="A wedding invitation website. An animated boarding pass and wedding passport meet in the middle; tapping the passport opens a photo carousel with the couple's names, a countdown to January 24, 2027 in Philippine time, a photo gallery and a video. Gold and cream travel theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,700;1,700&family=Cormorant+Garamond:wght@500;600&display=swap">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Great Vibes";font-weight:400;font-display:swap;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format("woff2")}
+:root{--bg:#fff;--ink:#8a5c1f;--gold:#b07a2c;--card:#fff4e3;--pw:min(78vw,48vh,420px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);overflow:hidden;font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.script{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive;font-weight:400}
+button{all:unset;cursor:pointer}
+/* intro */
+#intro{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;transition:opacity .8s;cursor:pointer}
+#intro.out{opacity:0;pointer-events:none}
+.flw{position:absolute;bottom:0;width:auto;height:min(100%,110vw);pointer-events:none;animation:bloom 1.8s ease .3s both}
+.flw.l{left:0}.flw.r{right:0}
+@keyframes bloom{from{opacity:0}to{opacity:1}}
+.flw{-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+@media (orientation:portrait){.flw{height:auto;width:62vw}.flw.l{top:0;bottom:auto;left:-5vw}.flw.r{right:-5vw}}
+.comp{position:relative;z-index:1;width:var(--pw);height:calc(var(--pw)*1.74)}
+.card{position:absolute;display:block;filter:drop-shadow(0 10px 18px rgba(120,80,20,.28))}
+.ticket{left:50%;top:0;width:calc(var(--pw)*.62);margin-left:calc(var(--pw)*-.31);z-index:1;border-radius:4% / 1.6%;animation:down 2.4s cubic-bezier(.22,.8,.24,1) .3s both}
+.passport{left:0;bottom:0;width:var(--pw);z-index:2;border-radius:4% / 2.7%;animation:up 2.4s cubic-bezier(.22,.8,.24,1) .3s both}
+@keyframes down{from{transform:translateY(-120vh)}to{transform:translateY(0)}}
+@keyframes up{from{transform:translateY(120vh)}to{transform:translateY(0)}}
+.hint{position:fixed;z-index:2;padding:6px 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 15%,rgba(255,255,255,.9) 85%,transparent);left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-size:15px;letter-spacing:.25em;text-transform:uppercase;opacity:0;animation:fade 1s ease 3s forwards,pulse 2s ease-in-out 4s infinite}
+@keyframes fade{to{opacity:.8}}
+@keyframes pulse{50%{opacity:.35}}
+/* main */
+#main{position:fixed;inset:0;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity 1s}
+#main.in{opacity:1;visibility:visible}
+section{padding:40px 16px;text-align:center;max-width:480px;margin:0 auto}
+h2{font-size:clamp(34px,8vw,48px);margin:0 0 8px}
+.eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:14px}
+.col{max-width:480px;margin:0 auto;background:#fff}
+.carousel{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.track{display:flex;height:100%;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.slide{flex:0 0 100%;height:100%;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.ph{width:100%;height:100%;display:grid;place-items:center;font-size:22px;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(135deg,#f7dcb6,#fff1da 50%,#efc98f);color:var(--gold);border:1px dashed var(--gold);box-sizing:border-box}
+.names{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 18px;color:#fff;text-align:center;background:rgba(30,25,35,.3);text-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none;z-index:1}
+.nm{font-size:clamp(18px,5.4vw,26px);letter-spacing:.06em;text-transform:uppercase;font-weight:500;line-height:1.15}
+.amp{display:flex;align-items:center;gap:10px;margin:4px 0}
+.amp i{flex:1;height:1px;background:rgba(255,255,255,.9)}
+.amp span{font-size:20px;line-height:1}
+.strip{position:relative;padding:16px 14px 14px;background:#fff;text-align:center}
+@media (max-width:700px){.nav{display:none!important}}
+.nav{display:none;position:absolute;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(255,244,227,.85);color:var(--ink);display:grid;place-items:center;font-size:22px;z-index:2}
+.prev{left:10px}.next{right:10px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
+.dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots i.on{background:#fff;transform:scale(1.4)}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.count div{background:#fff;border-radius:10px;padding:10px 2px;box-shadow:0 2px 8px rgba(120,80,20,.12)}
+.count b{display:block;font-size:clamp(26px,7.5vw,40px);font-weight:600;line-height:1}
+.count span{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.note{margin-top:12px;font-size:15px;opacity:.8}
+.grid{display:grid;grid-template-columns:1fr;gap:6px}
+.grid .tile{aspect-ratio:4/5;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .ph{font-size:15px}
+.video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:18px;background:var(--card);box-shadow:0 12px 28px rgba(120,80,20,.25)}
+.video video{width:100%;height:100%;display:block;background:#000}
+.verse{padding:48px 28px 20px}
+.vtext{font-size:clamp(26px,7vw,34px);line-height:1.35;margin:14px 0 10px}
+.ref{letter-spacing:.25em;text-transform:uppercase;font-size:14px}
+footer{padding:30px 16px 50px;text-align:center;font-size:30px}
+@media (prefers-reduced-motion:reduce){.card,.flw{animation-duration:.01s;animation-delay:0s}.track{transition:none}}
+/* entourage */
+.ent{padding-bottom:30px}
+.grp{margin-top:22px}
+.role{letter-spacing:.25em;text-transform:uppercase;font-size:14px;color:var(--gold);margin-bottom:6px}
+.role.sub{letter-spacing:.2em;font-size:13px;opacity:.85;margin-bottom:2px}
+.role.big{font-size:17px;font-weight:600;letter-spacing:.3em}
+.ppl div{font-size:clamp(19px,5.2vw,23px);line-height:1.45}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
+.pair>div{font-size:clamp(15px,4.2vw,19px);line-height:1.6}
+.ps{margin-top:10px}
+.orn{margin:26px 0 4px;color:var(--gold);font-size:22px;opacity:.7}
+/* entourage page */
+#entpage{position:fixed;inset:0;overflow-y:auto;background:#f3ece2 url(images/entourage-bg2.jpg) center/cover no-repeat;z-index:10;display:none;padding-top:env(safe-area-inset-top,0px)}
+#entpage.open{display:block}
+.entbar{position:sticky;top:0;padding:12px 16px;z-index:2}
+#entback{display:inline-block;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 14px!important;letter-spacing:.2em;text-transform:uppercase;font-size:14px;color:var(--gold);padding:6px 4px}
+.entwrap{padding-bottom:40px}
+#entpage .role{color:#7a4f14;opacity:1;text-shadow:0 0 6px rgba(255,255,255,.9)}
+.entbtn{display:block;margin:6px auto 0;padding:14px 28px;border:1px solid var(--gold);border-radius:999px;letter-spacing:.25em;text-transform:uppercase;font-size:14px;color:var(--ink);background:var(--card);box-shadow:0 4px 12px rgba(120,80,20,.18);text-align:center}
+#entpage .ent{padding:8px 10px 40px;color:#2b2118;font-family:"Lora",Georgia,serif}
+.ent h2{font-weight:400;text-transform:uppercase;letter-spacing:.22em;font-size:clamp(28px,8.5vw,40px);margin:0}
+.ent .sub{font-style:italic;font-weight:700;font-size:17px;margin-bottom:8px}
+.ent h3{font-size:clamp(10.5px,3vw,13px);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+.ent h3.big{margin:26px 0 6px;font-size:15px}
+.ent h4{font-size:12px;font-style:italic;margin:10px 0 2px}
+.ent p{margin:0;font-size:clamp(11px,3.2vw,14px);line-height:1.75;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-top:4px}
+.ent .two>:nth-child(odd){text-align:right}
+.ent .two>:nth-child(even){text-align:left}
+.ent>.two>div{margin-top:20px}
+.ent>.two:has(>p)>p{margin-top:0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#entpage{background:#eee4d3 url(images/entourage-frame.jpg) center/cover no-repeat;overflow:hidden;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 7% calc(7vh + env(safe-area-inset-bottom,0px))}
+#entpage.open{display:flex;flex-direction:column}
+#entpage .entbar{position:static;flex:none;height:8vh;min-height:52px;display:flex;align-items:center;padding:0}
+#entpage .entwrap{flex:1;min-height:0;overflow-y:auto;width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;padding:12px 0 0;background:url(images/entourage-bg.jpg) center/cover no-repeat;border:2px solid #fff;box-shadow:0 6px 20px rgba(120,80,20,.25)}
+#entpage .ent{padding:8px 4px 32px}
+#entpage .two{column-gap:8px}
+#entpage .ent p{font-size:clamp(10px,2.85vw,14px);line-height:1.9}
+#entpage .ent h3{font-size:clamp(9.5px,2.7vw,13px)}
+#entpage .ent h3.big{font-size:14px}
+#main,#entpage .entwrap{scrollbar-width:none;-ms-overflow-style:none}
+#main::-webkit-scrollbar,#entpage .entwrap::-webkit-scrollbar{display:none}
+#entpage .ent p.esc{text-transform:none;font-style:italic;font-weight:700}
+#entpage .ent .one{text-align:center;margin-top:20px}
+#entpage .ent h3{letter-spacing:.1em}
+#entpage .ent{color:#111}
+#entpage .two.wide{column-gap:36px}
+.where h2{margin-top:8px}
+.place{margin-bottom:26px}
+.place iframe{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:16px;margin-bottom:12px}
+.mapbtn{display:inline-block;text-decoration:none}
+.pname{font-size:clamp(20px,5.6vw,25px);font-weight:600;line-height:1.3}
+.paddr{font-size:17px;line-height:1.4;margin:2px 0 12px}
+.church{display:block;width:calc(100% + 32px);margin:0 -16px;height:auto}
+.credit{font-size:12px;opacity:.7;margin-bottom:8px}
+#entpage .ent{font-family:"Montserrat",Arial,sans-serif;color:#2b2118}
+#entpage .ent .the{font-family:"Great Vibes",cursive;font-size:34px;line-height:.8}
+#entpage .ent h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;letter-spacing:.08em}
+#entpage .ent .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:600;font-size:24px;text-transform:uppercase;margin:0;color:#6b4a14}
+#entpage .ent .nup{letter-spacing:.45em;text-transform:uppercase;font-size:13px;margin-bottom:18px}
+#entpage .ent h3,#entpage .ent h3.big,#entpage .ent h4{font-family:"Great Vibes",cursive;font-weight:400;font-style:normal;text-transform:none;letter-spacing:0;color:#6b4a14;line-height:1.2;font-size:clamp(17px,4.9vw,24px)}
+#entpage .ent h3.big{font-size:30px}
+#entpage .ent h4{font-size:21px}
+#entpage .ent .vow{font-size:10px;letter-spacing:.04em;margin-bottom:6px}
+#entpage .ent p{font-size:clamp(9.5px,2.65vw,13px);line-height:2}
+#entpage .ent p.esc{font-weight:400}
+</style></head>
+<body>
+<div id="intro">
+  <img class="flw l" alt="" src="images/flowers-left.webp">
+  <img class="flw r" alt="" src="images/flowers-right.webp">
+  <div class="comp">
+    <img class="card ticket" alt="Boarding pass for our wedding" src="images/ticket.jpg">
+    <img class="card passport" alt="Wedding passport, John Daryl &amp; Jersey, January 24, 2027" src="images/passport.jpg">
+  </div>
+  <div class="hint">Tap the passport to open</div>
+</div>
+
+<div id="main">
+  <div class="col">
+    <div class="carousel" id="car">
+      <div class="track" id="track"></div>
+      <div class="names">
+        <div class="nm">John Daryl Tamayo</div>
+        <div class="amp"><i></i><span>&amp;</span><i></i></div>
+        <div class="nm">Jersey Maniba</div>
+      </div>
+      <button class="nav prev" id="prev" aria-label="Previous photo">‹</button>
+      <button class="nav next" id="next" aria-label="Next photo">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="strip">
+      <div class="count" id="count"></div>
+      <div class="note" id="note">January 24, 2027 · Philippine Standard Time</div>
+    </div>
+  </div>
+  <section>
+    <div class="eyebrow">Watch</div>
+    <h2 class="script">Our Story</h2>
+    <div class="video" id="video"></div>
+  </section>
+    <section class="verse">
+    <div class="eyebrow">Bible Verse</div>
+    <p class="vtext script">And if one prevail against him, two shall withstand him; and a threefold cord is not quickly broken.</p>
+    <div class="ref">Ecclesiastes 4:12</div>
+  </section>
+  <div style="text-align:center;padding:0 16px 10px"><button class="entbtn" id="entopen">View Our Entourage</button></div>
+  <section class="where">
+    <div class="eyebrow">Where to go</div>
+    <h2 class="script">The Ceremony</h2>
+    <div class="place">
+      <img class="church" src="images/church.jpg" alt="Painting-style picture of St. Joseph the Worker Parish">
+      <div class="pname">St. Joseph the Worker Parish</div><div class="paddr">Santa Barbara, Pangasinan</div>
+      <div id="churchmap"></div>
+      <a class="entbtn mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=15.970261,120.426438">Open church map</a>
+    </div>
+    <h2 class="script">The Reception</h2>
+    <div class="place">
+      <div class="pname">Baines Residence</div><div class="paddr">Zone 7, Sitio Dabago, Brgy. Cablong,<br>Sta. Barbara, Pangasinan</div>
+      <div id="venuemap"></div>
+      <a class="entbtn mapbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=15.962064,120.441083">Open venue map</a>
+    </div>
+  </section>
+  <footer class="script">J &amp; J ♡</footer>
+</div>
+
+<div id="entpage"><div class="entbar"><button id="entback">&lsaquo; Back</button></div><div class="entwrap">
+<section class="ent"><div class="the">the</div><h2>Entourage</h2><div class="sub">Tamayo &ndash; Maniba</div><div class="nup">Nuptials</div><h3>Officiating Priest</h3><p>Rev. Fr. Alan Ybanez</p><div class="two"><div><h3>Parents of the Groom</h3><p>Arnel Tamayo</p><p>Elizabeth Baines</p></div><div><h3>Parents of the Bride</h3><p>Jerry S. Riola</p><p>Loriely Maniba</p><p class="esc">escorted by her brother</p><p>Jerrson Riola</p></div></div><h3 class="big">Principal Sponsors</h3><div class="vow">To stand as witness as we exchange our vows</div><div class="two"><p>Mr. Wilson Riola</p><p>Mrs. Maricel Riola</p><p>Mr. Ronald Garcia</p><p>Mrs. Corazon Garcia</p><p>Mr. Bernabe Salayog</p><p>Mrs. Kristine De Vera</p><p>Mr. Steve Garcia</p><p>Mrs. Sunshine Garcia</p><p>Mr. Roy Riola</p><p>Mrs. Bella Manangan</p><p>Mr. Arthur Samson</p><p>Mrs. Tanacia Delion</p><p>Mr. Emmanuel Corpuz</p><p>Mrs. Sanny Juralbal</p><p>Mr. Ruel Balat</p><p>Mrs. Sharlyn Balat</p><p>Mr. Jose Joseph Daduya</p><p>Mrs. Gemma Osilla</p><p>Mr. Patricio Macalanda</p><p>Mrs. Michelle Daduya</p><p>Mr. Dionisio Padilla</p><p>Mrs. Emilda Benito</p><p>Mr. Joel Tamayo</p><p>Mrs. Paula Daduya</p><p>Mr. Ariel Tamayo</p><p>Mrs. Jennilyn Caoile</p><p>Mr. Arwin Tamayo</p><p>Mrs. Michelle Ann Guiling</p><p>Mr. Cristian Ico</p><p>Mrs. Lanie Caoile</p><p>Mr. Leoncho Gamana</p><p>Mrs. Vilma Ocsan</p><p>Mr. Felix Libag</p><p>Mrs. Meriam Icban</p><p>Mr. John Marcus Tamayo</p><p>Mrs. Aida Suyat</p><p>Mr. Artem Tamayo</p><p>Mrs. Emily Rabang</p><p>Mr. Reggie Tarlit</p><p>Mrs. Arlyn Tamayo</p><p>Mr. Hurdy Calaunan</p><p>Mrs. Luarni Isturis</p></div><div class="two"><div><h3>Best Man</h3><p>John Kenneth Tamayo</p></div><div><h3>Maid of Honor</h3><p>Angel Mae Riola</p></div></div><div class="two"><div><h3>Groomsmen</h3><p>Archie Tamayo</p><p>Robert Prince Tamayo</p><p>John Rafael Torres</p><p>Jake Izen Tamayo</p><p>Christian Andrey Sim</p></div><div><h3>Bridesmaids</h3><p>Loraine Torres</p><p>Cassandra Nicole Dasal</p><p>Archiel Tamayo</p><p>Melody Riola</p><p>Jerrylyn Sim</p></div></div><div class="two"><div><h3>Junior Groomsman</h3><p>Kian Jay Ballesteros</p></div><div><h3>Junior Bridesmaid</h3><p>Kyrie Riola</p></div></div><h3 class="big">Secondary Sponsors</h3><div class="two wide"><div><h3>Veil</h3><p>Ivy Jean Paronable</p><p>Den Jeego Gadioma</p></div><div><h3>Cord</h3><p>Janessa Fajardo</p><p>Marc Jayter Padilla</p></div></div><div class="one"><div><h3>Candle</h3><p>Kyra Lhyn Calizo</p><p>Jomel Morales</p></div></div><div class="two wide"><div><h3>Ring Bearer</h3><p>Gael Frayn Balat</p></div><div><h3>Coin Bearer</h3><p>Rain Andrew Flores</p></div></div><div class="one"><div><h3>Bible Bearer</h3><p>Jecko Aele Gadioma</p></div></div><div class="one"><div><h3>Flower Girls</h3><p>Elerry Heart Sim</p><p>Freya Aphrodite Tianan</p><p>Sabrinah Riola</p></div></div><div class="one"><div><h3>Little Bride</h3><p>Den Wanda Gadioma</p></div></div></section>
+</div></div>
+
+<script>
+// ---- Put photo/video sources here (empty = placeholder) ----
+var CAROUSEL=[];for(var n=1;n<=15;n++)CAROUSEL.push("images/photo-"+(n<10?"0":"")+n+".jpg"); // images/photo-01.jpg ... photo-15.jpg
+var VIDEO="images/video.mp4"; // images/video.mp4
+var WEDDING="2027-01-24T00:00:00+08:00"; // Philippine time (UTC+8)
+
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e}
+function pic(src,label,cls){var d=el("div",cls);if(src){var i=new Image();i.alt=label;i.onerror=function(){d.innerHTML="";d.appendChild(el("div","ph",label))};i.src=src;d.appendChild(i)}else d.appendChild(el("div","ph",label));return d}
+
+// open
+var intro=document.getElementById("intro"),main=document.getElementById("main");
+intro.addEventListener("click",function(){intro.classList.add("out");main.classList.add("in");start();});
+
+// carousel
+var N=15,idx=0,timer,track=document.getElementById("track"),dots=document.getElementById("dots");
+for(var i=0;i<N;i++){track.appendChild(pic(CAROUSEL[i],"Photo "+(i+1),"slide"));dots.appendChild(el("i"))}
+function go(n){idx=(n+N)%N;track.style.transform="translateX(-"+idx*100+"%)";[].forEach.call(dots.children,function(d,k){d.className=k===idx?"on":""})}
+function auto(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},4000)}
+document.getElementById("prev").onclick=function(){go(idx-1);auto()};
+document.getElementById("next").onclick=function(){go(idx+1);auto()};
+var sx=null,car=document.getElementById("car");
+car.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+car.addEventListener("touchend",function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40){go(idx+(d<0?1:-1));auto()}sx=null});
+go(0);
+
+// countdown
+var cnt=document.getElementById("count"),cells={};
+["Days","Hours","Minutes","Seconds"].forEach(function(l){var d=el("div"),b=el("b","","0");d.appendChild(b);d.appendChild(el("span","",l));cnt.appendChild(d);cells[l]=b});
+function tick(){var s=Math.floor((new Date(WEDDING)-Date.now())/1000);
+  if(s<=0){cnt.style.display="none";document.getElementById("note").textContent="Today is the day! ♡";return}
+  cells.Days.textContent=Math.floor(s/86400);cells.Hours.textContent=String(Math.floor(s%86400/3600)).padStart(2,"0");
+  cells.Minutes.textContent=String(Math.floor(s%3600/60)).padStart(2,"0");cells.Seconds.textContent=String(s%60).padStart(2,"0")}
+tick();setInterval(tick,1000);
+
+// gallery + video
+var v=document.getElementById("video");
+if(VIDEO){var vi=document.createElement("video");vi.controls=true;vi.playsInline=true;vi.onerror=function(){v.innerHTML="";v.appendChild(el("div","ph","Video coming soon"))};vi.src=VIDEO;v.appendChild(vi)}else v.appendChild(el("div","ph","Video coming soon"));
+// live map (the Claude preview can't show outside pages, so it only gets the button)
+if(!/claude/.test(location.hostname)){[["churchmap","Church location","!4v1798353758073!6m8!1m7!1sSSr_FLV4j4f_wu3gH4dzZQ!2m2!1d15.97026055889392!2d120.4264379816925!3f190.43!4f0!5f0.42518105702959824"],
+["venuemap","Reception location","!1m17!1m12!1m3!1d575.8114753136168!2d120.44108272291587!3d15.962064487460351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e1!3m2!1sen!2sph!4v1798353837307!5m2!1sen!2sph"]].forEach(function(m){var f=document.createElement("iframe");f.title=m[1];f.loading="lazy";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;f.src="https://www.google.com/maps/embed?pb="+m[2];document.getElementById(m[0]).appendChild(f)})}
+var ep=document.getElementById("entpage");
+document.getElementById("entopen").onclick=function(){ep.classList.add("open");ep.querySelector(".entwrap").scrollTop=0};
+document.getElementById("entback").onclick=function(){ep.classList.remove("open")};
+function start(){auto()}
+</script>
+</body></html>
